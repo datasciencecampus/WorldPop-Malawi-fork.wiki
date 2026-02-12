@@ -21,3 +21,11 @@ Total features for 2018 EAs = 18,779
 
 
 * Ex0006 - Eliminate small areas
+     * Error message when trying to run 'eliminate small errors' from the PreEA plugin:
+          * 2026-02-12T15:04:11     WARNING    Traceback (most recent call last):
+              File "C:\Users/plummm/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins\preea_processing\preea_processing.py", line 261, in procResultElim
+              self.runAlg(EliminateEAs,uiParams,None,'preEA Eliminate',outputs)
+              File "C:\Users/plummm/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins\preea_processing\preea_processing.py", line 345, in runAlg
+              preEAAlg.processAlgorithm()
+              File "C:\Users/ajph/AppData/Roaming/QGIS/QGIS3\profiles\preEA/python/plugins\preea_processing\preea_processing_eliminate.py", line 165, in processAlgorithm
+             UnboundLocalError: cannot access local variable 'holeids' where it is not associated with a value
