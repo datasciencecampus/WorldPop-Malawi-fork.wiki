@@ -16,6 +16,7 @@ Total features for 2018 EAs = 18,779
      * Log file does not run through iterations as shown in screenshot, and has some warning messages for feature ID 182
      * Total number of features in PreEA is 8 (example has 80)
      * Not to do with eliminating small areas
+     * **Potential solution** by changing the parameter for the 'maximum population for output tracts'. In the example it says to put 3000, but the screenshot has it set to 300. Changing to 300 produced a similar output to the one given in the example, though not exact same (70 PreEAs instead of 80).
      * I don't think this is a big problem, as the guide says if you play around with parameter values then the output will change. It is just a bit confusing that inputting the same parameters and using the same data as the example is giving a different output...
 
 
