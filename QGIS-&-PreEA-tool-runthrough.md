@@ -14,6 +14,9 @@ Total features for 2018 EAs = 18,779
 * Ex005 - intro to preEA tool - seems to run fine. Exercise 5.3 (Salima) - **different output to that given in the example, and log file different to the example shown also, despite using same parameters**
 
      * Log file does not run through iterations as shown in screenshot, and has some warning messages for feature ID 182
-     * Total number of features in PreEA is 8 (example has 80), **maybe these are resolved in the eliminate small area exercise next?...**
+     * Total number of features in PreEA is 8 (example has 80)
+     * Not to do with eliminating small areas
+     * I don't think this is a big problem, as the guide says if you play around with parameter values then the output will change. It is just a bit confusing that inputting the same parameters and using the same data as the example is giving a different output...
+
 
 * Ex0006 - Eliminate small areas
