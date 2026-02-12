@@ -1,0 +1,20 @@
+Notes on running through the PreEA tool based on the Malawi Workshop from November 2025
+
+MP through:
+Ex001 - simple QGIS settings set-up
+
+Ex002 - merge divided roads - can't run as do not have access to ArcGIS plugin required to run 'merge divided roads'. May be a QGIS/coding option if this step is necessary?
+
+Ex003 - data preparation for the boundary files ( 2018 EA and national border) and OSM data (roads, water, rail). **Some of these pre-processing steps could be coded I would have thought, as just requires some simple filtering**
+Total features for 2018 EAs = 18,779
+
+Ex004 - further data preparation and pre-processing. A lot of tasks were around editing road, water and rail OSM data to create the 'uncrossable boundaries' features, e.g. editing water course to follow satellite image, editing road network to capture roads missed from OSM). This looks to be reliant on user knowledge and interaction (though could there be a way to load in another more accurate layer and automate the process, though suspect still requires user knowledge to check). 
+
+Ex005 - intro to preEA tool - seems to run fine. Exercise 5.3 (Salima) - **different output to that given in the example, and log file different to the example shown also, despite using same parameters**
+
+- Log file does not run through iterations as shown in screenshot, and has some warning messages for feature ID 182
+- Total number of features in PreEA is 8 (example has 80)
+
+Maybe these are resolved in the eliminate small area exercise next?...
+
+Ex0006 - Eliminate small areas
