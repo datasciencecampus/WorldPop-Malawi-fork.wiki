@@ -41,4 +41,5 @@ One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate
 * Ex007 - Merge/split zones
      * A shorter exercise where the tutorial demonstrates areas where you would merge areas where the Household population was too small, or split areas where the Household population was too high. But these were very manual steps rather than a particular preEA tool
 
-
+* Ex008 - preEA in rural areas
+     * Again a shorter exercise with a lot of manual pre-processing/preparation of a rural area, without running the preEA tool as such
