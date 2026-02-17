@@ -20,7 +20,7 @@ Total features for 2018 EAs = 18,779
      * I don't think this is a big problem, as the guide says if you play around with parameter values then the output will change. It is just a bit confusing that inputting the same parameters and using the same data as the example is giving a different output...
 
 
-* Ex0006 - Eliminate small areas
+* Ex006 - Eliminate small areas
      * **Error message when trying to run 'eliminate small errors' from the PreEA plugin**:
           * 2026-02-12T15:04:11     WARNING    Traceback (most recent call last):
               File "C:\Users/plummm/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins\preea_processing\preea_processing.py", line 261, in procResultElim
@@ -36,3 +36,9 @@ The error is, during the eliminate small areas code, a script is called call pre
 One solution to debug is to edit the code in 'preea_processing_eliminate.py', however this file doesn't actually exist in my PreEA installation, but a .pyc file does (which I can't edit). There is then a solution to 'decompile' the .pyc into a .py file but I can't get this to work currently.
 
 One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate.py' file it is calling is in a user profile which does not exist on my machine ("C:/Users/ajph/..."). Which copilot diagnoses as the the user profile of someone who has worked on a package on their machine. So this may be the cause of the problem?
+
+
+* Ex007 - Merge/split zones
+     * A shorter exercise where the tutorial demonstrates areas where you would merge areas where the Household population was too small, or split areas where the Household population was too high. But these were very manual steps rather than a particular preEA tool
+
+
