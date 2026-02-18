@@ -47,4 +47,7 @@ One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate
 * Ex009 - apply preEA in rural area
      * Run through of the preEA tool for a rural Malawi region, a similar procedure to the urban area run in exercises 5 and 6. Still getting the same error for the 'eliminate small areas' tool
 
-* Ex010 - ...
+* Ex010 - Updating EAs
+     * Was just a runthrough of the preEA and eliminate small areas tool for the Salima and Kasungu districts again
+
+* Ex011 - enumeration effort tool
