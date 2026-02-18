@@ -51,3 +51,4 @@ One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate
      * Was just a runthrough of the preEA and eliminate small areas tool for the Salima and Kasungu districts again
 
 * Ex011 - enumeration effort tool
+     * A straightforward run-through of calculating the enumeration effort matrices for EAs within the Kasungu district
