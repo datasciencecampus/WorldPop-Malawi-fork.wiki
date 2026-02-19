@@ -28,7 +28,7 @@ The “variables” are derived from the raster name suffix after the first thre
 - buildings_count_BCB_gl_100m_v1_1.tif
 - buildings_count_BCB_ms_100m_v1_1.tif
 
-Zambia only has the first variable, while the other three appear in Malawi/Mozambique/Tanzania. The script will still attempt to mosaic all three variables based on the union of file names. If you want, I can map each variable to the exact source files it pulls from.
+Zambia only has the first variable, while the other three appear in Malawi/Mozambique/Tanzania. The script will still attempt to mosaic all three variables based on the union of file names.
 
 From WP website covatiate information: https://hub.worldpop.org/project/categories?id=14:
 - *BCB_gl: Gridded maps of building patterns - Google (BCB)*
