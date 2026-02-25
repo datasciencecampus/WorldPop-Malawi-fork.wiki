@@ -52,3 +52,85 @@ One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate
 
 * Ex011 - enumeration effort tool
      * A straightforward run-through of calculating the enumeration effort matrices for EAs within the Kasungu district
+
+
+
+**Full runthrough of urban and rural areas**
+
+Not sure if I have run this correctly because the outputs seem strange to me. Below are the breakdowns of total EAs produced from the preEA tool, run for Urban and Rural areas separately.
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{font-weight:700;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+Urban   EAs |   |   |   | Rural EAs |  
+-- | -- | -- | -- | -- | --
+Districts | 80 |   |   | Districts | 334
+  |   |   |   |   |  
+Total EAs produced | 442 |   |   | Total EAs produced | 4438
+Total EAs below 1 | 157 |   |   | Total EAs below 1 | 2758
+Total EAs below 100 | 213 |   |   | Total EAs below 100 | 3120
+Total EAs below 200 | 232 |   |   | Total EAs below 200 | 3271
+Total EAs between 200-300 | 16 |   |   | Total EAs between 200-300 | 107
+Total EAs above 300 | 194 |   |   | Total EAs above 300 | 1059
+
+
+
+</body>
+
+</html>
+
+
