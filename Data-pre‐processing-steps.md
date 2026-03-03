@@ -12,7 +12,7 @@ Run in this order:
 
 `00_Data_Processing2.R`
 
-`04_Rasterize.R`
+`04_Rasterize.R` - not used in modelling (?)
 
 `02_Covariates_Extraction.R`
 
@@ -109,4 +109,59 @@ Source covariate rasters (all `.tif`):
 **Outputs**
 Mosaicked, cropped, masked rasters written to Mosaic_Covariates_2024 with names like `MOS_MLW<raster_name>`.
 
-### 04_Covs_Stack_Raster_cropping
+### 00_Data_processing
+------------
+ There are two scripts for data processing: `00_Data_Processing2.R` is intended to run after `00_Data_Processing.R` and uses the same core inputs, but adds spatial assignment logic, DHS enrichment, and optional district datasets. Both scripts write to the same key outputs: `data/Output_Data/summarized_survey_data.csv` and an EA-level household size spatial file (`shp` vs `gpkg`). Running the second script will effectively update/replace the summary CSV with the more spatially informed version.
+
+#### `00_Data_Processing.R`
+
+Overall: Ingests multiple survey/census datasets, summarizes population and household metrics at EA level, derives building counts from structure points, combines sources with a priority rule for observed household counts, and exports summary tables and EA-level shapefile outputs.
+
+**Inputs**
+1. Census/survey `.dta` files in `MNSO-Data`: 
+- mphc2018Data_AllRegions.dta
+- mphc2018Data_structures.dta
+- ICT Listing WorldPop.dta
+- IHS6 Listing WorldPop.dta
+- Naca Listing WorldPop.dta
+- MDHS_2024_NoDZLK_anonymized.dta
+- FINAL MDHS LISTING DATA_Annon.dta
+
+2. EA polygons: 
+- 2018_MPHC_EAs_Final_for_Use.shp
+
+**Outputs**
+EA-level summary CSV: `data/Output_Data/summarized_survey_data.csv`
+EA-level household size shapefile: `data/Output_Data/hh_size_data.shp` and sidecar files
+Structures points GPKG (if not already present): `data/Output_Data/mphc_structures_points.gpkg`
+
+**Assumptions**
+- Each census row represents one person (uses hh_count = 1 for population summing).
+- EA_CODE is correctly formed by concatenating district + padded TA + padded EA.
+- Nearest EA polygon assignment for structure points is valid enough for building counts.
+- The priority rule for `observed_hh_count` (IHS6 > Naca > ICT) is acceptable for analysis.
+- Inputs contain valid GPS columns with expected field names.
+
+#### `00_Data_Processing2.R`
+
+Overall: Extends/replicates EA-level summarization using spatial location for GPS points (nearest EA polygon), handles GPS accuracy thresholds, incorporates DHS listing/survey data (when available), and optionally Zomba/Malemia datasets. Exports a more enriched EA summary and EA-level household size GPKG.
+
+**Inputs**
+1. Same core `.dta` files as above in `MNSO-Data`
+2. EA polygons: `2018_MPHC_EAs_Final_for_Use.shp`
+3. Precomputed GPS EA geopackage (created here if missing): `mphc_2018_sf_ea.gpkg`
+4. Optional files (if present):
+- data/MNSO-Data/DHS_Segmented_File.csv
+- data/Output_Data/zomba_rbind_data.csv
+- data/MNSO-Data/malemia_hh_without_IDs.csv
+
+**Outputs**
+EA-level summary CSV (overwrites/updates): `data/Output_Data/summarized_survey_data.csv`
+EA-level household size GPKG (appends): `data/Output_Data/hh_size_data.gpkg`
+GPS-assigned census geopackage (if missing): `mphc_2018_sf_ea.gpkg`
+
+**Assumptions**
+- GPS accuracy thresholds: points with accuracy > 5m are summarized by original EA code; < 5m by nearest EA polygon.
+- DHS centroids more than 5km from EA polygons are excluded.
+- Optional Zomba/Malemia files might be missing; the script inserts NA placeholders if absent.
+- EA polygons provide a reliable nearest feature for all GPS points.
