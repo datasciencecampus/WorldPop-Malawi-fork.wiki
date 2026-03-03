@@ -71,6 +71,7 @@ From WP website covatiate information: https://hub.worldpop.org/project/categori
 - Mosaicked, cropped, masked rasters written to data/Mosaic_Buildings_2024, named `MOS_MLW` + the shared suffix of the input raster names (after stripping the first 3 characters). 
 
 ### Raster_Mosaicking_Workflow
+-----------------------
 These scripts are doing a similar thing to the `Raster_Mosaicking_Buildings` but for the other covariate datasets. Essentially, it finds each unique raster name (after trimming the first 3 characters of filenames), it mosaics the matching rasters across countries (Malawi, Mozambique, Tanzania, Zambia), crops and masks to the Malawi boundary, and writes the result to the 2018 or 2024 mosaic output folder.
 
 **Assumptions**
@@ -96,5 +97,17 @@ Source covariate rasters (all .tif):
 Mosaicked, cropped, masked rasters written to `Mosaic_Covariates_2018` with names like `MOS_MLW<raster_name>`.
 
 #### `01_Raster_Mosaicking_Workflow_2024.R`
+**Inputs**
+
+Boundary shapefile (read or generated): data/Shapefiles/Country_Shapefile_Buffer_10km.shp
+Reference raster for CRS: data/Malawi_Covs/2024_Buildings/mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif
+Source covariate rasters (all .tif):
+- data/Malawi_Covs/2024_Covariates
+- data/Mozambique_Covs/2024_Covariates
+- data/Tanzania_Covs/2024_Covariates
+- data/Zambia_Covs/2024_Covs
+
+**Outputs**
+Mosaicked, cropped, masked rasters written to Mosaic_Covariates_2024 with names like MOS_MLW<raster_name>.
 
 ### 04_Covs_Stack_Raster_cropping
