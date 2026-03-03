@@ -166,3 +166,37 @@ GPS-assigned census geopackage (if missing): `mphc_2018_sf_ea.gpkg`
 - DHS centroids more than 5km from EA polygons are excluded.
 - Optional Zomba/Malemia files might be missing; the script inserts NA placeholders if absent.
 - EA polygons provide a reliable nearest feature for all GPS points.
+
+### 02_Covariates_Extraction
+---------------
+Overall, it extracts EA-level covariate summaries from raster mosaics for 2024 and 2018 (building counts, non-residential counts, and continuous covariates), adds EA centroid coordinates, joins EA-level survey summaries, and exports two modeling tables plus variable-name maps.
+
+**Inputs**
+
+1. EA polygons: `2018_MPHC_EAs_Final_for_Use.shp`
+2. EA survey summaries: `data/Output_Data/summarized_survey_data.csv`
+3. Building mosaics:
+- data/Input_Data/Mosaic_Buildings_2024
+- data/Input_Data/Mosaic_Buildings_2018
+4. Covariate mosaics:
+- data/Input_Data/Mosaic_Covariates_2024
+- data/Input_Data/Mosaic_Covariates_2018
+5. Non-residential raster: `data/Output_Data/non_res_raster.tif`
+
+**Outputs**
+
+1. EA-level covariate tables:
+- data/Output_Data/Malawi_2024_data.csv
+- data/Output_Data/Malawi_2018_data.csv
+
+2. Variable name maps:
+- data/Output_Data/var_names_2024.csv
+- data/Output_Data/var_names_2018.csv
+
+**Assumptions**
+
+- EA polygons are valid and can be reprojected to the building raster CRS.
+- Covariate rasters align spatially and can be summarized by exact_extract with mean (continuous surfaces).
+- Building and non-residential rasters are appropriate for sum aggregation within EAs.
+- Covariate stacks contain 64 layers (renamed to x1–x64), and that count is stable across years.
+- EA_CODE in the survey summary matches the shapefile’s EA_CODE after type conversion.
