@@ -40,7 +40,7 @@ From WP website covatiate information: https://hub.worldpop.org/project/categori
 - *glv2*:
 		From Ortis: `mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif` is a new file I created by mosaicking `buildings_count_2018_glv2_5_t0_5_C_100m_v1.tif` files from Malawi, Tanzania, Mozambique and Zambia. You will not find it on the WorldPop server. Running this script `01_Raster_Mosaicking_Buildings_2018` create this file.
 
-**Potential issue:** This script takes all the raster files for all the countries and uses the first file's CRS to  Get the CRS of the first raster (CMR) and reproject all rasters to the CRS of the first raster. If order changes and that file has a different CRS?
+**Potential issue:** This script takes all the raster files for all the countries and uses the first file's CRS and reproject all rasters to the CRS of the first raster. If order changes and that file has a different CRS?
 
 #### `01_Raster_Mosaicking_Buildings_2018.R`
 
