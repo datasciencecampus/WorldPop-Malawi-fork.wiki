@@ -45,7 +45,7 @@ From WP website covatiate information: https://hub.worldpop.org/project/categori
 #### `01_Raster_Mosaicking_Buildings_2018.R`
 
 **Inputs**
-- Boundary shapefile: `data/Shapefiles/Country_Shapefile_Buffer_10km.shp` (loaded if present; otherwise generated via `generate_buffered_country_boundary()` in [utils.R](vscode-file://vscode-app/c:/Users/baizaa/AppData/Local/Programs/Microsoft%20VS%20Code/591199df40/resources/app/out/vs/code/electron-browser/workbench/workbench.html)) made from `2018_MPHC_EAs_Final_for_Use.shp`
+- Boundary shapefile: `data/Shapefiles/Country_Shapefile_Buffer_10km.shp` (loaded if present; otherwise generated via `generate_buffered_country_boundary()` in utils.R) made from `2018_MPHC_EAs_Final_for_Use.shp` (provided by MNSO)
 - Reference raster for CRS: `data/Malawi_Covs/2018_Buildings/mwi_buildings_count_2018_glv2_5_t0_5_C_100m_v1.tif.`
 - All `.tif` rasters in:
     - `data/Malawi_Covs/2018_Buildings`
@@ -77,17 +77,17 @@ These scripts are doing a similar thing to the `Raster_Mosaicking_Buildings` but
 **Assumptions**
 1. Filenames across country folders share the same suffix after removing the first 3 characters; this is used to match rasters for mosaicking.
 2. Output filenames start with 7 characters that can be trimmed for comparison; the script expects this to align with files_trim logic.
-3. All relevant covariate rasters are .tif and live directly in the specified folders (no deeper subfolders).
+3. All relevant covariate rasters are `.tif` and live directly in the specified folders (no deeper subfolders).
 4. The first raster found for a given name has the desired CRS; all others can be safely reprojected to it without loss.
 5. The reference building raster exists and is readable; its CRS is valid for reprojecting the boundary.
-6. Mosaic order with fun="first" is acceptable; overlapping pixels keep the first raster’s value.
+6. Mosaic order with `fun="first"` is acceptable; overlapping pixels keep the first raster’s value.
 7. The output directory can be created and overwritten without issues.
 
 #### `01_Raster_Mosaicking_Workflow_2018.R`
 **Inputs**
-Boundary shapefile (read or generated): data/Shapefiles/Country_Shapefile_Buffer_10km.shp
-Reference raster for CRS (if ordered the same): data/Malawi_Covs/2024_Buildings/mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif
-Source covariate rasters (all .tif):
+Boundary shapefile (read or generated): `data/Shapefiles/Country_Shapefile_Buffer_10km.shp`
+Reference raster for CRS (if ordered the same): `data/Malawi_Covs/2024_Buildings/mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif`
+Source covariate rasters (all `.tif`):
 - data/Malawi_Covs/2018_Covariates
 - data/Mozambique_Covs/2018_Covariates
 - data/Tanzania_Covs/2018_Covariates
@@ -98,16 +98,15 @@ Mosaicked, cropped, masked rasters written to `Mosaic_Covariates_2018` with name
 
 #### `01_Raster_Mosaicking_Workflow_2024.R`
 **Inputs**
-
-Boundary shapefile (read or generated): data/Shapefiles/Country_Shapefile_Buffer_10km.shp
-Reference raster for CRS: data/Malawi_Covs/2024_Buildings/mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif
-Source covariate rasters (all .tif):
+Boundary shapefile (read or generated): `data/Shapefiles/Country_Shapefile_Buffer_10km.shp`
+Reference raster for CRS: `data/Malawi_Covs/2024_Buildings/mwi_buildings_count_2023_glv2_5_t0_5_C_100m_v1.tif`
+Source covariate rasters (all `.tif`):
 - data/Malawi_Covs/2024_Covariates
 - data/Mozambique_Covs/2024_Covariates
 - data/Tanzania_Covs/2024_Covariates
 - data/Zambia_Covs/2024_Covs
 
 **Outputs**
-Mosaicked, cropped, masked rasters written to Mosaic_Covariates_2024 with names like MOS_MLW<raster_name>.
+Mosaicked, cropped, masked rasters written to Mosaic_Covariates_2024 with names like `MOS_MLW<raster_name>`.
 
 ### 04_Covs_Stack_Raster_cropping
