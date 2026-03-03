@@ -156,6 +156,7 @@ Overall: Extends/replicates EA-level summarization using spatial location for GP
 - data/MNSO-Data/malemia_hh_without_IDs.csv
 
 **Outputs**
+
 EA-level summary CSV (overwrites/updates): `data/Output_Data/summarized_survey_data.csv`
 EA-level household size GPKG (appends): `data/Output_Data/hh_size_data.gpkg`
 GPS-assigned census geopackage (if missing): `mphc_2018_sf_ea.gpkg`
