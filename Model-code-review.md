@@ -1,3 +1,10 @@
 We have found some issues when running the preprocessing steps of the code including:
 - sections that are commented out which are needed only once as a set up
 - difficulty in understanding how the code is meant to be run - no defined pipeline
+
+1. 03_HH_Model_Workflow_2024
+
+Loads a set of packages used for spatial analysis, statistical modelling, data wrangling, and visualization. The script also uses R-INLA, a package designed to perform fast approximate Bayesian inference for Latent Gaussian Models. In addition, the inlabru package is used, providing a higher‑level interface for building spatial Latent Gaussian Models, leveraging the Integrated Nested Laplace Approximation method provided by the R-INLA package. The script also uses the sf package for managing and analysing spatial vector data; the gstat package, which supports geostatistical tasks such as variogram estimation, spatial interpolation, and spatio-temporal modelling; and the spdep package, which facilitates the analysis of spatial dependence and spatial autocorrelation through neighbor structures and spatial weights.
+
+After loading all the required packages, the script imports the datasets, including a CSV file containing household and building information and a shapefile defining the spatial boundaries of the enumeration areas. It then creates a unique numeric identifier for each district. Next, it creates a categorical rural–urban classification variable. Finally, the script produces a summary of the household counts. The next chunk of the script calculates a new variable, household density, the ratio of the observed number of households to the number of buildings detected (google_v2_5). Then, it removes any records where hh_density is missing (NA) or infinite. Finally, summary statistics are produced for hh_density. Then the script includes a collocation of plots to provide an exploratory overview of the distributions of household density, household counts, and building counts across enumeration areas. Boxplots, histograms, and density plots are used to identify the central tendencies, overall spread, and presence of outliers in these variables. 
+
