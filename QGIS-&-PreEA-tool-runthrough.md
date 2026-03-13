@@ -61,7 +61,10 @@ Not sure if I have run this correctly because the outputs seem strange to me. Be
 
 Two possible issues to explore:
 - folders contain filenames that are aligned to the Malawi boundary, which may raise the question if there is some misalignment of boundaries causing odd results
-- the household raster file has data points on islands in Lake Malawi, but also in Tanzania. So there may be an issue with the population file being read into the preEA tool
+- the household raster file has data points on islands in Lake Malawi, but also in Tanzania. So there may be an issue with the population file being read into the preEA tool (see image below)
+
+
+<img width="1000" height="750" alt="eg_data_in_border_countries" src="https://github.com/user-attachments/assets/f9d5ae2b-8957-4915-901e-17628da16650" />
 
 
 
