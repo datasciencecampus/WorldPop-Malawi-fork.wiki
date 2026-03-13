@@ -59,6 +59,30 @@ One other peculiarity is that in the QGIS error, the 'preea_processing_eliminate
 
 Not sure if I have run this correctly because the outputs seem strange to me. Below are the breakdowns of total EAs produced from the preEA tool, run for Urban and Rural areas separately.
 
+Two possible issues to explore:
+- folders contain filenames that are aligned to the Malawi boundary, which may raise the question if there is some misalignment of boundaries causing odd results
+- the household raster file has data points on islands in Lake Malawi, but also in Tanzania. So there may be an issue with the population file being read into the preEA tool
+
+
+
+Filepaths and data used for initial PreEA tool runthrough:
+
+Household raster file:
+- 003_preEA_Application/005_UpdateEAs_al_Country/rural/HH_count_prediction_mean.tif
+
+Rural
+- 003_preEA_Application/005_UpdateEAs_al_Country/rural/001_Inputs/Malawi_OSM_Major_Roads.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/rural/001_Inputs/Malawi_River.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/rural/001_Inputs/Malawi_uncrossable.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/rural/001_Inputs/Malawi_Dist_Rural.shp
+
+Rural
+- 003_preEA_Application/005_UpdateEAs_al_Country/urban/001_Inputs/Malawi_OSM_Major_Roads.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/urban/001_Inputs/Malawi_River.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/urban/001_Inputs/Malawi_uncrossable.shp
+- 003_preEA_Application/005_UpdateEAs_al_Country/urban/001_Inputs/Malawi_Dist_Urban.shp
+
+
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
