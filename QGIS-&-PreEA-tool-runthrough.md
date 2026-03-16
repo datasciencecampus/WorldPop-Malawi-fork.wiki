@@ -88,7 +88,80 @@ Rural
 
 
 **Update**
-Ran the PreEA tool for Rural and Urban areas
+Ran the PreEA tool for Rural and Urban areas using the road and river datasets that indiciated they had been aligned to the relevant Coordinate Reference System for Malawi. These results suggest that many more EAs are produced, and there are many more EAs that are between 100-300 estimated households, but still a good number that are very small (< 1) or very large (> 300).
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+Urban EAs |   |   |   | Rural EAs |  
+-- | -- | -- | -- | -- | --
+Districts | 80 |   |   | Districts | 334
+  |   |   |   |   |  
+Total EAs produced | 6911 |   |   | Total EAs produced | 26463
+Total EAs with HH est below 1 | 358 |   |   | Total EAs with HH est below 1 | 3544
+Total EAs with HH est below 100 | 1313 |   |   | Total EAs with HH est below 100 | 8946
+Total EAs with HH est below 200 | 4438 |   |   | Total EAs with HH est below 200 | 13971
+Total EAs with HH est between 200-300 | 1879 |   |   | Total EAs with HH est between 200-300 | 1481
+Total EAs with HH est above 300 | 594 |   |   | Total EAs with HH est above 300 | 1669
+
+
+
+</body>
+
+</html>
+
 
 
 
