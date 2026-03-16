@@ -87,6 +87,14 @@ Rural
 - 003_preEA_Application/005_UpdateEAs_al_Country/urban/001_Inputs/Malawi_Dist_Urban.shp
 
 
+**Update**
+Ran the PreEA tool for Rural and Urban areas
+
+
+
+
+**Original PreEA output**
+
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
