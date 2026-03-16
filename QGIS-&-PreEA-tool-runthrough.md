@@ -61,6 +61,7 @@ Not sure if I have run this correctly because the outputs seem strange to me. Be
 
 Two possible issues to explore:
 - folders contain filenames that are aligned to the Malawi boundary, which may raise the question if there is some misalignment of boundaries causing odd results
+   * The raster layer has a CRS different to the rest, but when you try to realign boundary to the Malawi CRS, it relocates the raster away from Malawi? So there may be something wrong here with the raster (all other input files are assigned to the recommended Malawi CRS)
 - the household raster file has data points on islands in Lake Malawi, but also in Tanzania. So there may be an issue with the population file being read into the preEA tool (see image below)
 
 
