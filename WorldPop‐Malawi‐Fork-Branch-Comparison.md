@@ -100,6 +100,8 @@ Warning messages:
   st_point_on_surface may not give correct results for longitude/latitude data
 ```
 - removed `non_res_extract` from `ea_2024`
+- skips "Extract non residential bcount_2018" because file is made in `04_Rasterize.R` which Ortis said was not needed
+- same issue with unique covariates for 2018 as 2024
 ---
 ### 03_HH_Model_Workflow_2024c.R
 
