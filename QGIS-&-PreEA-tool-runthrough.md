@@ -243,3 +243,43 @@ Total EAs above 300 | 194 |   |   | Total EAs above 300 | 1059
 </html>
 
 
+
+**Example Large and Small PreEA areas for rural and urban districts**
+
+Urban - estimate 0 households in EA
+
+<img width="1000" height="750" alt="example_urban_preea_areas" src="https://github.com/user-attachments/assets/0e36315c-18a8-48d4-b389-0165bb5d9107" />
+
+
+Urban - estimate 1 households in EA
+
+<img width="1000" height="750" alt="example_urban_preea_areas_small_2" src="https://github.com/user-attachments/assets/bc12abf3-9cee-445a-be61-178dbef439e7" />
+
+
+
+Urban - estimate > 3500 households in EA
+
+<img width="1000" height="750" alt="example_urban_preea_areas_large" src="https://github.com/user-attachments/assets/7ef0d1d7-9803-47b5-8eb9-34e6253c61c1" />
+
+
+Rural - estimate 0 households in EA
+
+<img width="1000" height="750" alt="example_rural_preea_areas_small" src="https://github.com/user-attachments/assets/672c07ab-5878-4da5-a1cc-a2db0f7c159a" />
+
+
+Rural - estimate 0.22 households in EA
+
+<img width="1000" height="750" alt="example_rural_preea_areas_small_2" src="https://github.com/user-attachments/assets/532f5dd1-02cd-43b5-901b-ecb7f686c6e5" />
+
+
+Rural - estimate 0.5 households in EA
+
+<img width="1000" height="750" alt="example_rural_preea_areas_small_3" src="https://github.com/user-attachments/assets/087343a7-9607-4953-9a08-4eff28890377" />
+
+
+
+Rural - estimate > 4000 households in EA
+
+<img width="1000" height="750" alt="example_rural_preea_areas_large" src="https://github.com/user-attachments/assets/f48346ff-e772-49b5-983b-1c110df5c69f" />
+
+
