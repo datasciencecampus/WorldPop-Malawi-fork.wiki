@@ -157,6 +157,6 @@ These changes make the script more robust, portable, and tolerant to missing inp
 ---
 ## 3. Getting covariate data
 
-It was possible to download some of the covariate data needed to run the code in full getting the data from this website [WorldPop :: Geospatial covariate data layers](https://hub.worldpop.org/project/categories?id=14)](https://hub.worldpop.org/project/categories?id=14) and using [`src_covariates scripts`](https://github.com/datasciencecampus/WorldPop-Malawi-fork/tree/ons-compatability-updates/src_covariates) to source the data.
+It was possible to download some of the covariate data needed to run the code in full getting the data from this website [WorldPop :: Geospatial covariate data layers](https://hub.worldpop.org/project/categories?id=14) and using [`src_covariates scripts`](https://github.com/datasciencecampus/WorldPop-Malawi-fork/tree/ons-compatability-updates/src_covariates) to source the data.
 
 Some of the covariate data wasn't available on the website and had to be sourced from WorldPop.
