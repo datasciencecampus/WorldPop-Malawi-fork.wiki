@@ -89,7 +89,17 @@ These changes make the script more robust, portable, and tolerant to missing inp
 - Updated paths to use local data and `file.path()`.
 - Changed shapefile reference to a more specific file.
 - Improved comments and data loading.
-
+- skips "Extract non residential bcount" because file is made in `04_Rasterize.R` which Ortis said was not needed
+- remove layer with duplicate name from `raster_2024_covariates` - not sure why this is happening
+- there are fewer covariates than intended in original script - there should be 64 but only 62 here. Code will now adapt to number of covariates present
+- when creating `centroid`:
+```
+Warning messages:
+1: st_point_on_surface assumes attributes are constant over geometries 
+2: In st_point_on_surface.sfc(st_geometry(x)) :
+  st_point_on_surface may not give correct results for longitude/latitude data
+```
+- removed `non_res_extract` from `ea_2024`
 ---
 ### 03_HH_Model_Workflow_2024c.R
 
