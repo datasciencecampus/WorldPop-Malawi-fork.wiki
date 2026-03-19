@@ -283,3 +283,25 @@ Rural - estimate > 4000 households in EA
 <img width="1000" height="650" alt="example_rural_preea_areas_large" src="https://github.com/user-attachments/assets/f48346ff-e772-49b5-983b-1c110df5c69f" />
 
 
+
+**Example areas with good estimated EAs**
+
+
+Urban
+
+<img width="1000" height="650" alt="example_urban_preea_areas_good" src="https://github.com/user-attachments/assets/9df7e3cf-3c12-4e67-94e6-74ba2782e875" />
+
+
+Urban
+
+<img width="1000" height="650" alt="example_urban_preea_areas_good_2" src="https://github.com/user-attachments/assets/2c11a9e6-f9ed-4617-a5ab-61dcb10f80c9" />
+
+
+Rural
+
+<img width="1000" height="650" alt="example_rural_preea_areas_good" src="https://github.com/user-attachments/assets/7f9af4ba-020e-4d0d-ab3b-77b275462831" />
+
+
+Rural
+
+<img width="1000" height="650" alt="example_rural_preea_areas_good_2" src="https://github.com/user-attachments/assets/f9ea1779-07ac-459f-b665-8b16c4fdb723" />
