@@ -76,12 +76,13 @@ These changes make the script more robust, portable, and tolerant to missing inp
 - Changed folder order and ensured result directory creation.
 
 ---
-### 01_Raster_Mosaicking_Workflow_2018.R + 01_Raster_Mosaicking_Workflow_2018.R
+### 01_Raster_Mosaicking_Workflow_2018.R + 01_Raster_Mosaicking_Workflow_2024.R
 
 - Updated paths to use local data and `file.path()`.
 - Added `source("utils.R")`.
 - Improved boundary loading logic.
 - Ensured result directory creation before writing rasters.
+- In `01_Raster_Mosaicking_Workflow_2024.R` the last loop "Loop through each unique raster name and process" now checks which files exists and skips them - see the [wiki](https://github.com/datasciencecampus/WorldPop-Malawi-fork/wiki/Data-pre%E2%80%90processing-steps#01_raster_mosaicking_workflow_2024r) for more information.
 
 ---
 ### 02_Covariates_Extraction.R
