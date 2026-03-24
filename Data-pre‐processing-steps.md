@@ -109,6 +109,20 @@ Source covariate rasters (all `.tif`):
 **Outputs**
 Mosaicked, cropped, masked rasters written to Mosaic_Covariates_2024 with names like `MOS_MLW<raster_name>`.
 
+**Notes**
+When running this script this error occurred at the stage of "# Loop through each unique raster name and process": 
+```
+_tiffWriteProc: No space left on device.
+==========Error: [project] cannot write values (err: 3)
+```
+
+This was cause by the temporary directory being full. To fix it run in R:
+```
+tempdir()
+```
+
+This will tell you where the temp directory is in your file system - delete any unnecessary (all) files and re-run that loop.
+
 ### 00_Data_processing
 ------------
  There are two scripts for data processing: `00_Data_Processing2.R` is intended to run after `00_Data_Processing.R` and uses the same core inputs, but adds spatial assignment logic, DHS enrichment, and optional district datasets. Both scripts write to the same key outputs: `data/Output_Data/summarized_survey_data.csv` and an EA-level household size spatial file (`shp` vs `gpkg`). Running the second script will effectively update/replace the summary CSV with the more spatially informed version.
