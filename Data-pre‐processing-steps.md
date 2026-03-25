@@ -121,7 +121,7 @@ This was cause by the temporary directory being full. To fix it run in R:
 tempdir()
 ```
 
-This will tell you where the temp directory is in your file system - delete any unnecessary (all) files and re-run that loop.
+This will tell you where the temp directory is in your file system - delete any unnecessary (all) files and re-run the script which will take into account any files that were processed already.
 
 ### 00_Data_processing
 ------------
