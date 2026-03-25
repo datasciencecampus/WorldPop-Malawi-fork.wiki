@@ -14,7 +14,7 @@ Run in this order:
 
 `04_Rasterize.R` - not used in modelling (?)
 
-`02_Covariates_Extraction.R`
+`02_Covariates_Extraction.R` - successfully run - with caveat modified to work without data created in `04_Rasterize.R`
 
 AI was used to generate this content.
 
