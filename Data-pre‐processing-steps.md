@@ -1,23 +1,4 @@
-Run in this order:
-
-`01_Raster_Mosaicking_Buildings_2018.R`  - successfully run
-
-`01_Raster_Mosaicking_Buildings_2024.R` - successfully run
-
-`01_Raster_Mosaicking_Workflow_2018.R` - successfully run
-
-`01_Raster_Mosaicking_Workflow_2024.R` - successfully run
-
-`00_Data_Processing.R` - successfully run
-
-`00_Data_Processing2.R` - successfully run - caveat "missing files"
-
-`04_Rasterize.R` - not used in modelling (?)
-
-`02_Covariates_Extraction.R` - successfully run - with caveat modified to work without data created in `04_Rasterize.R`
-
 AI was used to generate this content.
-
 
 ### 1. Raster_Mosaicking_Buildings
 -----------------------
