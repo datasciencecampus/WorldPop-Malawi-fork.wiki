@@ -7,11 +7,16 @@ We have found some issues when running the preprocessing steps of the code inclu
 Some Key Statistical terms: 
 
 Fixed effects:
-Random effects
+
+Random effects:
+
 Gamma distribution:
+
 Generalised Linear Model:
+
 z‑scores:
-Matérn spatial random "
+
+Matérn spatial random:
 
 Loads a set of packages used for spatial analysis, statistical modelling, data wrangling, and visualization. The script also uses R-INLA, a package designed to perform fast approximate Bayesian inference for Latent Gaussian Models. In addition, the inlabru package is used, providing a higher‑level interface for building spatial Latent Gaussian Models, leveraging the Integrated Nested Laplace Approximation method provided by the R-INLA package. The script also uses the sf package for managing and analysing spatial vector data; the gstat package, which supports geostatistical tasks such as variogram estimation, spatial interpolation, and spatio-temporal modelling; and the spdep package, which facilitates the analysis of spatial dependence and spatial autocorrelation through neighbor structures and spatial weights.
 
