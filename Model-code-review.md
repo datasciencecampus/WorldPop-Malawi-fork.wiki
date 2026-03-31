@@ -6,19 +6,17 @@ We have found some issues when running the preprocessing steps of the code inclu
 
 Some Key Statistical terms: 
 
-Fixed effects:
+Fixed effects provide a way to account for specific variables for that remain constant across observations. These effects capture the individual characteristics of entities under study and control for their impact on the outcome of interest. 
 
-Random effects:
+Random effects represent unobserved variability across groups or individuals rather than fixed, predictable differences. 
 
-Gamma distribution:
+Gamma distribution is a continuous probability distribution that models the time until the occurrence of the time until the occurrence of α (alpha) events in a Poisson process, where α is a shape parameter. It is particularly useful for modeling skewed distributions and is defined by two parameters: the shape parameter (α) and the rate parameter (β).
 
-Generalised Linear Model:
+z‑scores: A z-score is a statistical measure that describes the position of a raw score in terms of its distance from the mean, measured in standard deviation units. A positive z-score indicates that the value lies above the mean, while a negative z-score indicates that the value lies below the mean.
 
-z‑scores:
+Matérn spatial random: The Matérn covariance function is a flexible class of models used in spatial statistics, geostatistics, and machine learning to define the covariance between two points in space as a function of the distance between them. 
 
-Matérn spatial random:
-
-Loads a set of packages used for spatial analysis, statistical modelling, data wrangling, and visualization. The script also uses R-INLA, a package designed to perform fast approximate Bayesian inference for Latent Gaussian Models. In addition, the inlabru package is used, providing a higher‑level interface for building spatial Latent Gaussian Models, leveraging the Integrated Nested Laplace Approximation method provided by the R-INLA package. The script also uses the sf package for managing and analysing spatial vector data; the gstat package, which supports geostatistical tasks such as variogram estimation, spatial interpolation, and spatio-temporal modelling; and the spdep package, which facilitates the analysis of spatial dependence and spatial autocorrelation through neighbor structures and spatial weights.
+Loads a set of packages used for spatial analysis, statistical modelling, data wrangling, and visualization (see lines ). The script also uses R-INLA, a package designed to perform fast approximate Bayesian inference for Latent Gaussian Models. In addition, the inlabru package is used, providing a higher‑level interface for building spatial Latent Gaussian Models, leveraging the Integrated Nested Laplace Approximation method provided by the R-INLA package. The script also uses the sf package for managing and analysing spatial vector data; the gstat package, which supports geostatistical tasks such as variogram estimation, spatial interpolation, and spatio-temporal modelling; and the spdep package, which facilitates the analysis of spatial dependence and spatial autocorrelation through neighbor structures and spatial weights.
 
 After loading all the required packages, the script imports the datasets, including a CSV file containing household and building information and a shapefile defining the spatial boundaries of the enumeration areas. It then creates a unique numeric identifier for each district. Next, it creates a categorical rural–urban classification variable. Finally, the script produces a summary of the household counts. The next chunk of the script calculates a new variable, household density, the ratio of the observed number of households to the number of buildings detected (google_v2_5). Then, it removes any records where hh_density is missing (NA) or infinite. Finally, summary statistics are produced for hh_density. Then the script includes a collocation of plots to provide an exploratory overview of the distributions of household density, household counts, and building counts across enumeration areas. Boxplots, histograms, and density plots are used to identify the central tendencies, overall spread, and presence of outliers in these variables. 
 
