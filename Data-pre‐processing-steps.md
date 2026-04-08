@@ -195,3 +195,45 @@ Overall, it extracts EA-level covariate summaries from raster mosaics for 2024 a
 - Building and non-residential rasters are appropriate for sum aggregation within EAs.
 - Covariate stacks contain 64 layers (renamed to x1–x64), and that count is stable across years.
 - EA_CODE in the survey summary matches the shapefile’s EA_CODE after type conversion.
+
+### Covariate information
+#### esalc - Land Cover covariates
+
+esalc — ESA CCI Land Cover. The ESA Climate Change Initiative (CCI) generated global land cover maps at approximately 300m resolution, with a legend of 22 land cover classes defined using the UN FAO Land Cover Classification System (LCCS). [CEOS](https://ceos.org/gst/cci-lc.html) WorldPop uses these as covariate inputs.
+
+The full LCCS class codes used by WorldPop include:
+
+Code	Land Cover Class
+10	Cropland, rainfed
+20	Cropland, irrigated
+30	Mosaic cropland / natural vegetation
+50	Tree cover, broadleaved, evergreen
+60	Tree cover, broadleaved, deciduous
+70	Tree cover, needleleaved, evergreen
+80	Tree cover, needleleaved, deciduous
+90	Tree cover, mixed leaf type
+100	Mosaic tree and shrub / herbaceous
+110	Mosaic herbaceous / tree and shrub
+120	Shrubland
+130	Grassland
+140	Lichens and mosses
+150	Sparse vegetation
+160	Tree cover, flooded, fresh or brackish water
+170	Tree cover, flooded, saline water
+180	Shrub/herbaceous, flooded
+190	Urban / built-up
+200	Bare areas
+210	Water bodies
+220	Permanent snow and ice
+
+dst — Distance to. WorldPop computes "distance to edges of reclassified ESA-CCI-LC classes" as annual covariates. 
+[WorldPop](https://hub.worldpop.org/project/categories?id=14)
+.
+
+2022 — The year the underlying ESA CCI land cover map refers to.
+
+100m — The spatial resolution: approximately 100 metres (3 arc-seconds).
+
+v1 — Version 1 of the WorldPop covariate dataset. WorldPop systematically collated 73 annual, spatio-temporally harmonised datasets at ~100m global resolution for use in population modelling. 
+[WorldPop](https://hub.worldpop.org/project/categories?id=14)
+
