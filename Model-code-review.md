@@ -50,5 +50,22 @@ The next section test-set evaluation stage of the k-fold cross-validation (see l
 
 The next section conducts a 10-fold cross-validation procedure for Model 3 using INLA’s grouped cross-validation framework (see lines 956–1171). In each fold, the data are divided into training and test subsets. The observed outcome is kept for the training rows, but set to missing for the test rows. The two subsets are then combined again into a single dataset, and the model is fitted so that only the training observations provide outcome information. Cross-validated predictions are then obtained using inla.group.cv(). These predictions are used to calculate predicted household density and household count for both the training and test observations. Finally, prediction accuracy is summarised across folds using the same performance measures as before.
 
-The next section applies the same 10-fold cross-validation procedure to Model 4 (1176-1417), but now includes the spatial random effect. In each fold, the model is fitted on the training data, using the same fixed and hierarchical random effects as before together with the INLA–SPDE spatial field. Predictions are then generated for both the training and test data, converted into household density and household count, and assessed using the same performance measures as in the previous cross-validation analyses. Finally, the mean training and test results across folds are summarised, and the fold-level predictions are exported. 
+The next section applies the same 10-fold cross-validation procedure to Model 4 (1176-1417), but now includes the spatial random effect. In each fold, the model is fitted on the training data, using the same fixed and hierarchical random effects as before together with the INLA–SPDE spatial field. Predictions are then generated for both the training and test data, converted into household density and household count, and assessed using the same performance measures as in the previous cross-validation analyses. Finally, the mean training and test results across folds are summarised, and the fold-level predictions are exported.
+
+### Fixed effects used:
+
+Covariate labels​ | Descriptive names | Covariate names​
+- x13 | Google (BCB_gl): Building metrics are calculated based on the pixel in which their respective centroids are located (Building Centroid Based – BCB method) | mean.MOS_MLW_buildings_mean_area_BCB_gl_100m_v1_1
+- x44​ | Distance (in metres) from each 100m pixel to the nearest edge of flooded freshwater forest (ESA CCI class 160), derived from the 2022 land cover map, for Malawi — WorldPop covariate version 1 | mean.MOS_MLW_esalc_160_dst_2022_100m_v1
+-  x47 | Same as above for Water bodies (210) | mean.MOS_MLW_esalc_210_dst_2022_100m_v1
+- x45 | Same as above but for Urban / built-up (190) | mean.MOS_MLW_esalc_190_dst_2022_100m_v1
+- x39 | Terrain elevation (metres above sea level) at 100m resolution, sourced from the MERIT DEM, tile/product code 103 | mean.MOS_MLW_elevation_merit103_100m_v1
+- x49 | Distance (in metres) from each pixel to the nearest major road/highway, derived from OpenStreetMap data as of 2023 | mean.MOS_MLW_highway_dist_osm_2023_100m_v1
+- x56 | Distance (in metres) from each pixel to the nearest road intersection, derived from OpenStreetMap 2023, at 100 m resolution | mean.MOS_MLW_rd_intrs_dist_osm_2023_100m_v1
+- x61 | "Distance (in metres) from each pixel to the nearest water body (lake, river, pond, etc.), derived from OpenStreetMap 2023, at 100m resolution | mean.MOS_MLW_waterbodies_dist_osm_2023_100m_v1
+
+<!--EndFragment-->
+</body>
+</html>
+
 
