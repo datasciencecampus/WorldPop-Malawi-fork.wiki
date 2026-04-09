@@ -2,7 +2,7 @@ We have found some issues when running the preprocessing steps of the code inclu
 - sections that are commented out which are needed only once as a set up
 - difficulty in understanding how the code is meant to be run - no defined pipeline
 
-# 1. 03_HH_Model_Workflow_2024
+# # 03_HH_Model_Workflow_2024
 
 ## Some Key Statistical terms
 
