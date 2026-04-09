@@ -40,15 +40,15 @@ Covariate labels​ | Descriptive names | Covariate names​
 - x56 | Distance (in metres) from each pixel to the nearest road intersection, derived from OpenStreetMap 2023, at 100 m resolution | mean.MOS_MLW_rd_intrs_dist_osm_2023_100m_v1
 - x61 | "Distance (in metres) from each pixel to the nearest water body (lake, river, pond, etc.), derived from OpenStreetMap 2023, at 100m resolution | mean.MOS_MLW_waterbodies_dist_osm_2023_100m_v1
 
-## ###Model 1:  Fixed Effect + Urban_Rural_Random_Effect (see lines 387-454)
+## Model 1:  Fixed Effect + Urban_Rural_Random_Effect (see lines 387-454)
 
 After selecting the influential variables as fixed effects, Model 1 fits a Bayesian gamma regression with household density as the outcome variable. The model includes the selected fixed effects and a random intercept for rural–urban category, allowing rural and urban areas to have their own unobserved deviations from the overall regression line. This accounts for baseline differences between rural and urban areas that are not explained by the selected geospatial predictors. Thus, the model estimates household density as a function of the observed geospatial predictors while also accounting for variation between rural and urban areas. The output then provides posterior summaries of the fixed and random effects. In-sample predictions are generated for every observation in EA_pop using the fitted fixed effects together with the estimated rural–urban random effect. Because these predictions are made on the linear predictor scale, they are back-transformed using exp(mean) to obtain predicted household density on the response scale. Finally, model performance is assessed by comparing observed and predicted household densities and household counts using summary accuracy metrics.
 
-###Model 2 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect (see lines 459-530)
+## Model 2 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect (see lines 459-530)
 
 Model 2 extends Model 1 by adding a second iid random intercept at the district level, while keeping the same fixed effects and the rural–urban random effect. This additional district-level random effect allows household density to vary across districts through unobserved district-specific deviations that are not explained by the selected geospatial predictors or by the rural–urban grouping. Thus, the model captures variation at two levels: broad differences between rural and urban areas, and further variation between districts. As in Model 1, posterior summaries are inspected, in-sample predictions are produced and back-transformed to the response scale, and model quality is evaluated by comparing observed and predicted household densities and household counts.
 
-## #Model 3 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect + EA Random_Effect (see lines 532-603)
+## Model 3 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect + EA Random_Effect (see lines 532-603)
 
 Model 3 further extends the hierarchical structure by adding an iid random intercept at the EA level, while keeping the same fixed effects and the rural–urban and district random effects. This additional random effect captures unobserved EA-specific variation in household density that is not explained by the selected predictors or by the higher-level grouping structures. Thus, the model accounts for variation at three levels: rural–urban category, district, and enumeration area. As in the previous models, posterior summaries are examined, in-sample predictions are produced and then back-transformed to the response scale. The model performance is evaluated by comparing observed and predicted household densities and household counts.
 
@@ -58,7 +58,7 @@ The next code chunk fits a geostatistical model, extending the earlier hierarchi
 
 Then the following code chunk assesses the predictive performance of the geostatistical model (see lines 675–707). For each outcome, residuals are calculated as the difference between observed and predicted values, and several summary accuracy measures are produced, including bias, imprecision, mean absolute error, mean squared error, root mean squared error, and the correlation between observed and predicted values. These measures are then presented in a table to show how well each model reproduces the observed data.
 
-## ###Cross validation (see lines 728-1663)
+## Cross validation (see lines 728-1663)
 
 This section evaluates the predictive performance of Models 3 and 4 using two cross-validation approaches. In all cases, the data are divided into 10 folds, and the models are repeatedly fitted and tested across these different splits. The goal is to assess how well the models generalise beyond the data on which they were trained, rather than relying only on in-sample fit. Model performances are examined for both household density and the derived household count.
 
