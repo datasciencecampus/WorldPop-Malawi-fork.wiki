@@ -2,9 +2,9 @@ We have found some issues when running the preprocessing steps of the code inclu
 - sections that are commented out which are needed only once as a set up
 - difficulty in understanding how the code is meant to be run - no defined pipeline
 
-1. 03_HH_Model_Workflow_2024
+# 1. 03_HH_Model_Workflow_2024
 
-###Some Key Statistical terms
+## ###Some Key Statistical terms
 
 The gamma distribution is a continuous probability distribution often used to model waiting time until a given number of events occur. It is especially useful for positively skewed data and is defined by a shape parameter (α) and a rate parameter (β).
 
@@ -16,13 +16,13 @@ z‑scores: A z-score shows how far a value is from the mean, measured in standa
 
 The Matérn covariance function is commonly used in spatial statistics to model spatial dependence, where points that are closer together are usually more similar than points that are farther apart.
 
-###Packages & Files 
+## ###Packages & Files 
 
 Loads a set of packages used for spatial analysis, statistical modelling, data wrangling, and visualization. The script also uses R-INLA, a package designed to perform fast approximate Bayesian inference for Latent Gaussian Models. In addition, the inlabru package is used, providing a higher‑level interface for building spatial Latent Gaussian Models, leveraging the Integrated Nested Laplace Approximation method provided by the R-INLA package. The script also uses the sf package for managing and analysing spatial vector data; the gstat package, which supports geostatistical tasks such as variogram estimation, spatial interpolation, and spatio-temporal modelling; and the spdep package, which facilitates the analysis of spatial dependence and spatial autocorrelation through neighbor structures and spatial weights.
 
 After loading all the required packages, the script imports the datasets, including a CSV file containing household and building information and a shapefile defining the spatial boundaries of the enumeration areas. It then creates a unique numeric identifier for each district. Next, it creates a categorical rural–urban classification variable. Finally, the script produces a summary of the household counts. The next chunk of the script calculates a new variable, household density, the ratio of the observed number of households to the number of buildings detected (google_v2_5). Then, it removes any records where hh_density is missing (NA) or infinite. Finally, summary statistics are produced for hh_density. Then the script includes a collocation of plots to provide an exploratory overview of the distributions of household density, household counts, and building counts across enumeration areas. Boxplots, histograms, and density plots are used to identify the central tendencies, overall spread, and presence of outliers in these variables. 
 
-###Preparation of Data for Modelling 
+## ###Preparation of Data for Modelling 
 
 The next section of the script prepares the covariates for modelling. First, all predictor variables whose names begin with "x" are selected from the dataset. The script calculates summary statistics for each covariate, then defines and applies a standardization function that converts all covariates to z‑scores, ensuring they are on a comparable scale. The standardized covariates are then combined with the response variable (hh_density) to create a modelling dataset (see lines 211-224). Then, it removes any columns that contain only missing values to ensure the dataset is clean (see lines 222-224). The script then conducts covariate selection for modelling household density to identify the most relevant predictors for modelling household density as the outcome (i.e., dependent) variable. First, it fits a Gaussian generalized linear model (GLM), using all available covariates, and MASS::stepAIC() is applied to identify a more parsimonious subset of predictors (see lines 233-243). Akaike Information Criterion (AIC) is a model selection metric that compares competing models by balancing goodness of fit against model complexity, with lower values indicating a better trade-off. Variance inflation factors (VIFs) are then examined, and an iterative procedure removes predictors with high VIFs values to reduce multicollinearity (see lines 265-268). Then, the script performs a further backward elimination step based on statistical significance. Using a manually specified set of predictors, it repeatedly fits a Gaussian GLM, removes the predictor with the highest p-value when that value exceeds 0.05, and continues until all remaining predictors are significant (see lines 287-320). The final model summary and VIF values are then inspected.
 
@@ -40,7 +40,7 @@ Covariate labels​ | Descriptive names | Covariate names​
 - x56 | Distance (in metres) from each pixel to the nearest road intersection, derived from OpenStreetMap 2023, at 100 m resolution | mean.MOS_MLW_rd_intrs_dist_osm_2023_100m_v1
 - x61 | "Distance (in metres) from each pixel to the nearest water body (lake, river, pond, etc.), derived from OpenStreetMap 2023, at 100m resolution | mean.MOS_MLW_waterbodies_dist_osm_2023_100m_v1
 
-###Model 1:  Fixed Effect + Urban_Rural_Random_Effect (see lines 387-454)
+## ###Model 1:  Fixed Effect + Urban_Rural_Random_Effect (see lines 387-454)
 
 After selecting the influential variables as fixed effects, Model 1 fits a Bayesian gamma regression with household density as the outcome variable. The model includes the selected fixed effects and a random intercept for rural–urban category, allowing rural and urban areas to have their own unobserved deviations from the overall regression line. This accounts for baseline differences between rural and urban areas that are not explained by the selected geospatial predictors. Thus, the model estimates household density as a function of the observed geospatial predictors while also accounting for variation between rural and urban areas. The output then provides posterior summaries of the fixed and random effects. In-sample predictions are generated for every observation in EA_pop using the fitted fixed effects together with the estimated rural–urban random effect. Because these predictions are made on the linear predictor scale, they are back-transformed using exp(mean) to obtain predicted household density on the response scale. Finally, model performance is assessed by comparing observed and predicted household densities and household counts using summary accuracy metrics.
 
@@ -48,17 +48,17 @@ After selecting the influential variables as fixed effects, Model 1 fits a Bayes
 
 Model 2 extends Model 1 by adding a second iid random intercept at the district level, while keeping the same fixed effects and the rural–urban random effect. This additional district-level random effect allows household density to vary across districts through unobserved district-specific deviations that are not explained by the selected geospatial predictors or by the rural–urban grouping. Thus, the model captures variation at two levels: broad differences between rural and urban areas, and further variation between districts. As in Model 1, posterior summaries are inspected, in-sample predictions are produced and back-transformed to the response scale, and model quality is evaluated by comparing observed and predicted household densities and household counts.
 
-#Model 3 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect + EA Random_Effect (see lines 532-603)
+## #Model 3 - Fixed Effect + Urban_Rural_Random_Effect + Dist_Random_Effect + EA Random_Effect (see lines 532-603)
 
 Model 3 further extends the hierarchical structure by adding an iid random intercept at the EA level, while keeping the same fixed effects and the rural–urban and district random effects. This additional random effect captures unobserved EA-specific variation in household density that is not explained by the selected predictors or by the higher-level grouping structures. Thus, the model accounts for variation at three levels: rural–urban category, district, and enumeration area. As in the previous models, posterior summaries are examined, in-sample predictions are produced and then back-transformed to the response scale. The model performance is evaluated by comparing observed and predicted household densities and household counts.
 
-###Geostatistical Model (see lines 610-673)
+## ###Geostatistical Model (see lines 610-673)
 
 The next code chunk fits a geostatistical model, extending the earlier hierarchical models by adding a spatial random effect using the INLA–SPDE framework. This allows the model to capture the fact that locations that are close to each other are more likely to have similar household densities than locations that are farther apart. To do this, the centroid coordinates of the enumeration areas are used to define the spatial domain and to build a non-convex hull and a triangular mesh over the study area. This mesh provides the structure for estimating a Matérn spatial random field, which models residual spatial dependence as a smooth surface across space. In this way, the model accounts not only for variation across rural–urban groups, districts, and enumeration areas, but also for spatial autocorrelation that is not explained by the observed predictors. The fitted model is then summarised, produced in-sample predictions, and evaluated using the same household-density and household-count accuracy measures as in the earlier models. Finally, model comparison statistics are compiled to compare the four model specifications.
 
 Then the following code chunk assesses the predictive performance of the geostatistical model (see lines 675–707). For each outcome, residuals are calculated as the difference between observed and predicted values, and several summary accuracy measures are produced, including bias, imprecision, mean absolute error, mean squared error, root mean squared error, and the correlation between observed and predicted values. These measures are then presented in a table to show how well each model reproduces the observed data.
 
-###Cross validation (see lines 728-1663)
+## ###Cross validation (see lines 728-1663)
 
 This section evaluates the predictive performance of Models 3 and 4 using two cross-validation approaches. In all cases, the data are divided into 10 folds, and the models are repeatedly fitted and tested across these different splits. The goal is to assess how well the models generalise beyond the data on which they were trained, rather than relying only on in-sample fit. Model performances are examined for both household density and the derived household count.
 
