@@ -4,7 +4,7 @@ We have found some issues when running the preprocessing steps of the code inclu
 
 # 1. 03_HH_Model_Workflow_2024
 
-## ###Some Key Statistical terms
+## Some Key Statistical terms
 
 The gamma distribution is a continuous probability distribution often used to model waiting time until a given number of events occur. It is especially useful for positively skewed data and is defined by a shape parameter (α) and a rate parameter (β).
 
