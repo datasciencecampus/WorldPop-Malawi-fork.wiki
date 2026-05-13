@@ -333,4 +333,10 @@ bldgs_ratio | 31.34113597 | 0 | 0 | 15979 | 15964 | 0 | 15964
 </html>
 
 
+# Location of code and data
 
+### Code
+* malawi_ratio_change.R on ons-compatibility-ratiochange branch
+
+### Data
+* https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2Fdata%2Fratio%5Fchange%5Fdata&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
