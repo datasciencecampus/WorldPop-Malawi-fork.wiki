@@ -12,6 +12,9 @@ For example, a Malawi EA may have:
 
 Quality of estimates is measured by comparing the updated household estimate to the number of households estimated from the most recent survey data, the absolute error is simply:
 * number of households from the survey - number of households estimated from ratio change
+* Three surveys are available to us with household estimates for EAs; the ICT (2023), the IHS (December 2024) and the NACA (August 2024). Most EAs only have an estimate from one source
+, however where there are estimates from multiple surveys, the most recent one is taken.
+* Are we certain on the quality of the survey estimates? Is one survey better than another?
 
 We can also get the absolute error of the WorldPop modelled estimate number of households. This means we can compare the WorldPop model to the ratio change method by summarising the absolute error between the two methods. We calculate:
 * Mean Absolute Error (MAE) - average of absolute error values across all Malawi EAs
