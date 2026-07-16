@@ -336,6 +336,25 @@ bldgs_ratio | 31.34113597 | 0 | 0 | 15979 | 15964 | 0 | 15964
 </html>
 
 
+
+# Compare performance of ratio change method - using google temporal satellite data
+
+Alternate satellite data sources are available to use instead of the original Google Open Buildings dataset (https://sites.research.google/gr/open-buildings) where we are concerned that the temporal aspect of this data (i.e., comparing metrics from 2018 to 2023) may be blurred due to multiple years worth of data being combined for the '2023' estimates.
+
+Instead, Google Temporal Buildings dataset (https://sites.research.google/gr/open-buildings/temporal) provides estimates of buildings from satellite imagery from 2016 through to 2023. This dataset has 3 measures; 1) fractional building count, 2) building height, and 3) building presence, all of which are provided for 4m pixels across Malawi.
+
+Fractional building count provides an estimate as to how much of a fraction of a building is within a given pixel. 
+Building height is the height in metres from the ground, and is capped at 100m.
+Building presence is effectively a confidence score, ranging from 0-1, to determine how confident the model is that a given pixel contains a part of a building.
+
+From these measures, we calculate two important metrics; 1) building count estimate, and 2) total building area (building volume can also be created, this is to be added).
+
+Building count estimate is taken by summing together all of the fractional building counts across all pixels within EA boundaries which should, in theory, give the total number of buildings within an EA (note that the method applies a scaling factor correction, so the raw fractional counts are scaled, I need to understand this methodology more and will add detail here when ready).
+
+Total building area starts with the building presence measure, takes only pixels that have a value above 0.5 (i.e., the model is more confident than not that the given pixel has a building part in it), and then multiplies the total number of remaining pixels within an EA by 16 (16 metre squared, because each pixel is 4m x 4m). This gives total building area of an EA.
+
+Because the data is available from 2016 to 2023, we are able to take the years 2018 and 2023 to feed into the same ratio change methodology, substituting in these two sets of estimates (which I call 'Building Count Temporal' and 'Total Building Area Temporal'). By calculating the absolute error and number of buildings estimated as above, we can compare the ratio change method using these new variables to previous results:
+
 # Location of code and data
 
 ### Code
