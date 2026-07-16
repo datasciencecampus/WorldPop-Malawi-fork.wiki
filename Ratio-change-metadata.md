@@ -355,6 +355,166 @@ Total building area starts with the building presence measure, takes only pixels
 
 Because the data is available from 2016 to 2023, we are able to take the years 2018 and 2023 to feed into the same ratio change methodology, substituting in these two sets of estimates (which I call 'Building Count Temporal' and 'Total Building Area Temporal'). By calculating the absolute error and number of buildings estimated as above, we can compare the ratio change method using these new variables to previous results:
 
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+Urban |   |   |  
+-- | -- | -- | --
+Method | max_abs_error | sd_abs_error | mean_abs_error
+WorldPop model | 4151 | 265.77334 | 215.03927
+Building Count   Original | 540.7404 | 65.69976 | 66.62777
+Building   Count Temporal | 588.317 | 64.84683 | 71.81328
+Total   Building Area Temporal | 642.2436 | 75.5704 | 72.24901
+  |   |   |  
+Rural |   |   |  
+Method | max_abs_error | sd_abs_error | mean_abs_error
+WorldPop model | 1705 | 102.66415 | 77.4374
+Building Count   Original | 776.6196 | 64.94646 | 65.45033
+Building   Count Temporal | 800.3693 | 60.86491 | 60.67796
+Total   Building Area Temporal | 952.0508 | 69.94239 | 64.87916
+
+
+
+</body>
+
+</html>
+
+
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{text-align:center;
+	vertical-align:middle;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+Urban |   |   |   |   |   |   |   |  
+-- | -- | -- | -- | -- | -- | -- | -- | --
+Metric | Max | Median | Min | Sum_over_threshold | Sum_less_100hh | Total | Too_big_perc | Not_too_big_count
+WorldPop model | 4763 | 402 | 34 | 2187 | 7 | 2770 | 78.95306859 | 583
+Building Count   Original | 1592.963902 | 241.76 | 0.987518261 | 684 | 74 | 2767 | 24.71991326 | 2083
+Building   Count Temporal | 913.69 | 255.95 | 0.99 | 845 | 67 | 2767 | 30.54 | 1922
+Total   Building Area Temporal | 1393.84 | 247.43 | 0.97 | 736 | 70 | 2767 | 26.6 | 2031
+  |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |  
+Rural |   |   |   |   |   |   |   |  
+Metric | Max | Median | Min | Sum_over_threshold | Sum_less_100hh | Total | Too_big_perc | Not_too_big_count
+WorldPop model | 4114 | 207 | 0 | 8369 | 1749 | 15961 | 52.43 | 7592
+Building Count   Original | 1552.82 | 197.33 | 0 | 7792 | 1694 | 15944 | 48.87 | 8152
+Building   Count Temporal | 1467.77 | 194.03 | 0 | 7589 | 1727 | 15969 | 47.52 | 8380
+Total   Building Area Temporal | 1807.81 | 195.21 | 0 | 7664 | 1696 | 15960 | 48.02 | 8296
+
+
+
+</body>
+
+</html>
+
+
+
 # Location of code and data
 
 ### Code
