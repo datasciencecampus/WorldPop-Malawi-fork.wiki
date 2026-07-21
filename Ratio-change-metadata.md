@@ -536,33 +536,33 @@ Consequently, we can say that using either of the Google satellite data for buil
 # Google Earth Engine screenshots
 
 ### Base satellite image
-<img width="1440" height="452" alt="Screenshot 2026-07-21 at 09 53 59" src="https://github.com/user-attachments/assets/1f04ea2a-7ba3-430b-ba41-c9617a3b5e8c" />
+<img width="2000" height="452" alt="Screenshot 2026-07-21 at 09 53 59" src="https://github.com/user-attachments/assets/1f04ea2a-7ba3-430b-ba41-c9617a3b5e8c" />
 
 
 
 ### Fractional estimate
-<img width="1437" height="447" alt="Screenshot 2026-07-21 at 09 52 17" src="https://github.com/user-attachments/assets/9e0ac5aa-88dd-427f-9b2b-fea779480ddb" />
+<img width="2000" height="447" alt="Screenshot 2026-07-21 at 09 52 17" src="https://github.com/user-attachments/assets/9e0ac5aa-88dd-427f-9b2b-fea779480ddb" />
 
 At a glance, this doesn't look like it covers the entirety of a building?
 
 
 
 ### Fractional estimate with building confidence (green = less confident, red = more confident)
-<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 03" src="https://github.com/user-attachments/assets/e1e2d6b1-b923-4623-aa67-6942e4f72d34" />
+<img width="2000" height="451" alt="Screenshot 2026-07-21 at 09 53 03" src="https://github.com/user-attachments/assets/e1e2d6b1-b923-4623-aa67-6942e4f72d34" />
 
 
 
 ### Building confidence - threshold at 0.34 (recommended on Earth Engine demo)
-<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 20" src="https://github.com/user-attachments/assets/fdbfd714-4347-4f00-8868-8507faf8d305" />
+<img width="2000" height="451" alt="Screenshot 2026-07-21 at 09 53 20" src="https://github.com/user-attachments/assets/fdbfd714-4347-4f00-8868-8507faf8d305" />
 
 
 
 ### Building confidence - threshold at 0.5
-<img width="1440" height="452" alt="Screenshot 2026-07-21 at 09 53 36" src="https://github.com/user-attachments/assets/216f2dd7-a067-47cb-bec9-35525d956777" />
+<img width="2000" height="452" alt="Screenshot 2026-07-21 at 09 53 36" src="https://github.com/user-attachments/assets/216f2dd7-a067-47cb-bec9-35525d956777" />
 
 
 
 ### Building confidence - threshold at 0.75
-<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 46" src="https://github.com/user-attachments/assets/9ef55ec4-cf4e-4789-b433-70f63263fc74" />
+<img width="2000" height="451" alt="Screenshot 2026-07-21 at 09 53 46" src="https://github.com/user-attachments/assets/9ef55ec4-cf4e-4789-b433-70f63263fc74" />
 
 So confidence threshold of 0.5 is arguably too stringent? Perhaps next step to consider the threshold at 0.34.
