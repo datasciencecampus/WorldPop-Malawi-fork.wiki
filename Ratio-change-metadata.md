@@ -345,7 +345,7 @@ Instead, Google Temporal Buildings dataset (https://sites.research.google/gr/ope
 
 Fractional building count provides an estimate as to how much of a fraction of a building is within a given pixel. 
 Building height is the height in metres from the ground, and is capped at 100m.
-Building presence is effectively a confidence score, ranging from 0-1, to determine how confident the model is that a given pixel contains a part of a building.
+Building presence is effectively a confidence score, ranging from 0-1, to determine how confident the model is that a given pixel contains a part of a building. Screenshots are provided at the end to show the different data layered onto part of Malawi satellite image.
 
 From these measures, we calculate two important metrics; 1) building count estimate, and 2) total building area (building volume can also be created, this is to be added).
 
@@ -519,6 +519,8 @@ Consequently, we can say that using either of the Google satellite data for buil
 
 * The confidence metric for pixels - ChatGPT assumes a pixel over 0.5 is a valid enough threshold. The academic paper and demonstration code accompanying Earth Engine instead suggested a threshold of 0.34, but it is said "This however might need tweaking for a given location and time since the model confidence varies based on a number of factors such as cloud cover, imagery alignment, etc.". Therefore, I think there is more work to do to explore this temporal dataset further, fine-tuning the confidence metric to ensure that we are selecting valid data for our context
 
+* How consistent is the confidence metric across areas in Malawi - e.g. urban vs rural areas. Are there likely to be more pixels with higher confidence estimates in urban areas because the likelihood of there being more buildings in urban areas, compared to rural areas?
+
 * Validate outputs - I need to check that the estimates roughly correspond to the number of buildings visible on satellite images. Though we can gain confidence from the fact that the different Google satellite sources are similar (though would we expect the temporal data to differ, given our concerns about the original Google data?)
 
 # Location of code and data
@@ -528,3 +530,39 @@ Consequently, we can say that using either of the Google satellite data for buil
 
 ### Data
 * https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2Fdata%2Fratio%5Fchange%5Fdata&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
+
+
+
+# Google Earth Engine screenshots
+
+### Base satellite image
+<img width="1440" height="452" alt="Screenshot 2026-07-21 at 09 53 59" src="https://github.com/user-attachments/assets/1f04ea2a-7ba3-430b-ba41-c9617a3b5e8c" />
+
+
+
+### Fractional estimate
+<img width="1437" height="447" alt="Screenshot 2026-07-21 at 09 52 17" src="https://github.com/user-attachments/assets/9e0ac5aa-88dd-427f-9b2b-fea779480ddb" />
+
+At a glance, this doesn't look like it covers the entirety of a building?
+
+
+
+### Fractional estimate with building confidence (green = less confident, red = more confident)
+<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 03" src="https://github.com/user-attachments/assets/e1e2d6b1-b923-4623-aa67-6942e4f72d34" />
+
+
+
+### Building confidence - threshold at 0.34 (recommended on Earth Engine demo)
+<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 20" src="https://github.com/user-attachments/assets/fdbfd714-4347-4f00-8868-8507faf8d305" />
+
+
+
+### Building confidence - threshold at 0.5
+<img width="1440" height="452" alt="Screenshot 2026-07-21 at 09 53 36" src="https://github.com/user-attachments/assets/216f2dd7-a067-47cb-bec9-35525d956777" />
+
+
+
+### Building confidence - threshold at 0.75
+<img width="1440" height="451" alt="Screenshot 2026-07-21 at 09 53 46" src="https://github.com/user-attachments/assets/9ef55ec4-cf4e-4789-b433-70f63263fc74" />
+
+So confidence threshold of 0.5 is arguably too stringent? Perhaps next step to consider the threshold at 0.34.
