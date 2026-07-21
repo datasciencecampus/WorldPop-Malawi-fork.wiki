@@ -92,8 +92,8 @@ td
 
 Method | max_abs_error | sd_abs_error | mean_abs_error
 -- | -- | -- | --
-model_abs_error | 1705 | 102.6641497 | 77.43739635
-ratio_abs_error | 776.6196441 | 64.94645663 | 65.45033271
+WorldPop model | 1705 | 102.6641497 | 77.43739635
+Ratio change | 776.6196441 | 64.94645663 | 65.45033271
 
 
 
@@ -168,8 +168,8 @@ td
 
 Method | max_abs_error | sd_abs_error | mean_abs_error
 -- | -- | -- | --
-model_abs_error | 4151 | 265.7733351 | 215.039267
-ratio_abs_error | 540.7403809 | 65.69975957 | 66.62777277
+WorldPop model| 4151 | 265.7733351 | 215.039267
+Ratio change| 540.7403809 | 65.69975957 | 66.62777277
 
 
 
@@ -245,9 +245,8 @@ td
 
 Metric | Max | Min | Sum_over_threshold | Sum_less_100hh | Total | Too_big_perc | Not_too_big_count
 -- | -- | -- | -- | -- | -- | -- | --
-HH_Model | 4763 | 34 | 2187 | 7 | 2770 | 78.95306859 | 583
-census_ratio | 1592.963902 | 0.987518261 | 684 | 74 | 2767 | 24.71991326 | 2083
-bldgs_ratio | 5.921798891 | 0.69324077 | 0 | 2770 | 2770 | 0 | 2770
+WorldPop model | 4763 | 34 | 2187 | 7 | 2770 | 78.95306859 | 583
+Ratio change| 1592.963902 | 0.987518261 | 684 | 74 | 2767 | 24.71991326 | 2083
 
 
 
@@ -325,9 +324,8 @@ td
 
 Metric | Max | Min | Sum_over_threshold | Sum_less_100hh | Total | Too_big_perc | Not_too_big_count
 -- | -- | -- | -- | -- | -- | -- | --
-HH_Model | 4114 | 0 | 8369 | 1749 | 15961 | 52.43405802 | 7592
-census_ratio | 1552.81559 | 0 | 7792 | 1694 | 15944 | 48.87104867 | 8152
-bldgs_ratio | 31.34113597 | 0 | 0 | 15979 | 15964 | 0 | 15964
+WorldPop model| 4114 | 0 | 8369 | 1749 | 15961 | 52.43405802 | 7592
+Ratio change| 1552.81559 | 0 | 7792 | 1694 | 15944 | 48.87104867 | 8152
 
 
 
