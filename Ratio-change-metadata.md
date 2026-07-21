@@ -564,3 +564,10 @@ At a glance, this doesn't look like it covers the entirety of a building?
 <img width="2000" height="451" alt="Screenshot 2026-07-21 at 09 53 46" src="https://github.com/user-attachments/assets/9ef55ec4-cf4e-4789-b433-70f63263fc74" />
 
 So confidence threshold of 0.5 is arguably too stringent? Perhaps next step to consider the threshold at 0.34.
+
+
+# Other satellite data options
+
+Global Human Settlement Layer (GHSL) data is a composition of worldwide estimates from the EU Copernicus satellite data. Various datasets are provided including population estimates, urban/rural classifications, building heights, surface area and volume, built-up surface area, further split down to identify non-residential surface area (so theoretically you could derive a residential surface area, though I assume there are limitations to this, otherwise GHSL would provide this?).
+
+The main challenge with using GHSL data is the temporal inconsistency. Data is available from 1975 to 2030 (projections), every 5 years, at 100m grid cell resolution. However, there are three years provided in addition, including 2018, provided at 10m resolution. Consequently, the relevance to this work is that we have no data available for 2023, and the data available for 2018 compared to other years is at a different spatial scale (which may also raise differences in quality of estimates at different scales for different time points).
