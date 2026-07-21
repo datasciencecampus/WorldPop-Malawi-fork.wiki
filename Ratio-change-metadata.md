@@ -341,7 +341,7 @@ bldgs_ratio | 31.34113597 | 0 | 0 | 15979 | 15964 | 0 | 15964
 
 Alternate satellite data sources are available to use instead of the original Google Open Buildings dataset (https://sites.research.google/gr/open-buildings) where we are concerned that the temporal aspect of this data (i.e., comparing metrics from 2018 to 2023) may be blurred due to multiple years worth of data being combined for the '2023' estimates.
 
-Instead, Google Temporal Buildings dataset (https://sites.research.google/gr/open-buildings/temporal) provides estimates of buildings from satellite imagery from 2016 through to 2023. This dataset has 3 measures; 1) fractional building count, 2) building height, and 3) building presence, all of which are provided for 4m pixels across Malawi.
+Instead, Google Temporal Buildings dataset (https://sites.research.google/gr/open-buildings/temporal) provides estimates of buildings from satellite imagery from 2016 through to 2023. This dataset has 3 measures; 1) fractional building count, 2) building height, and 3) building presence, all of which are provided for 4m pixels across Malawi. 
 
 Fractional building count provides an estimate as to how much of a fraction of a building is within a given pixel. 
 Building height is the height in metres from the ground, and is capped at 100m.
@@ -514,6 +514,12 @@ Total   Building Area Temporal | 1807.81 | 195.21 | 0 | 7664 | 1696 | 15960 | 48
 </html>
 
 
+
+Consequently, we can say that using either of the Google satellite data for building counts produces similar outputs, leaving to ratio change estimates that perform better than when using Google satellite total area, which in turn is better than the current WorldPop model. However, there are a few things to consider/explore with the Google temporal data:
+
+* The confidence metric for pixels - ChatGPT assumes a pixel over 0.5 is a valid enough threshold. The academic paper and demonstration code accompanying Earth Engine instead suggested a threshold of 0.34, but it is said "This however might need tweaking for a given location and time since the model confidence varies based on a number of factors such as cloud cover, imagery alignment, etc.". Therefore, I think there is more work to do to explore this temporal dataset further, fine-tuning the confidence metric to ensure that we are selecting valid data for our context
+
+* Validate outputs - I need to check that the estimates roughly correspond to the number of buildings visible on satellite images. Though we can gain confidence from the fact that the different Google satellite sources are similar (though would we expect the temporal data to differ, given our concerns about the original Google data?)
 
 # Location of code and data
 
