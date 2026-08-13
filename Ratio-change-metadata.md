@@ -632,6 +632,7 @@ Ratio Change - smoothed - volume | 928.4899419 | 86.16713446 | 73.99321049
 
 </html>
 
+So using smooth temporal count data leads to better performance in terms of reduced max error, but mean error is best using original Google Open Buildings data. Area and volume tend to perform worse.
 
 
 
@@ -709,6 +710,7 @@ Ratio Change - smoothed - volume | 1310.543831 | 78.46916417 | 66.58149336
 
 </html>
 
+Best in terms of max error is smoothed count data or original Google data. Mean error very similar. Area and volume much worse in terms of max error.
 
 
 ## Summary of estimated household size - urban
@@ -791,6 +793,7 @@ Ratio Change - smoothed - volume | 0.9700229 | 236.791 | 2872.534 | 24.50 | 2.57
 </html>
 
 
+Original Google data is best performing overall, but smoothed volume data is also comparable here.
 ## Summary of estimated household size - rural
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -870,6 +873,7 @@ Ratio Change - smoothed - volume | 0 | 200.7425 | 2294.24 | 50.36 | 8.42 | 15967
 
 </html>
 
+Some interesting patterns. WorldPop model similar to ratio change. Over threshold, the original and temporal data perform slightly better. The smoothed data performs better looking at number EAs below threshold.
 
 
 # Next steps
