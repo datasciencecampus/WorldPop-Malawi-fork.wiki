@@ -540,7 +540,6 @@ To start with, some datasets have been mentioned but brief reasons outlined here
 * OpenStreetMap (OSM) is a volunteered geographic information (VGI) product where a community of users and volunteers provide information about buildings, using uploaded satellite imagery and their local knowledge of the area. As this is dependent on volunteers, the coverage of information is very patchy, with some academic work suggesting that buildings counts using only OSM are substantially lower than other products. There may also be concerns when using as a measure of change, what is the coverage like from 2018 compared to 2023/2026? I would hazard a guess that coverage would be better in later years for several reasons - better access to technology, greater demand/need for geospatial information.
 
 
-
 Next I present comparisons of outputs from the ratio change method, with several options considered in using measure of change of buildings. These include the options already presented:
 
 * Google Open Buildings - count
@@ -550,6 +549,327 @@ Next I present comparisons of outputs from the ratio change method, with several
 Plus the following latest additions:
 
 * Google Temporal Buildings smoothed - count
+* Google Temporal Buildings smoothed - total area
+* Google Temporal Buildings smoothed - volume
+
+The Google Temporal Buildings smoothed is a product from academics (_Zhang et al. A temporally harmonised gridded building-stock dataset for the Global South, 2016-2023_) who take the raw Google Open Temporal Buildings data, and try to address inconsistencies in the time series of this data. For example, satellite imagery over time may have changes in observation conditions (cloud cover, haze, atmospheric conditions, seasonal vegetation, viewing geometry). There may also be changes in satellite data processing/modelling. This led to some cases of temporal instability and "zig-zag" amplitudes, where changes of building metrics for a given area would change drastically from one year to the next. Instead, it may be expected that any change would be gradual. Consequently, a methodology was developed to smooth the time series of building metrics (count, area and volume) for the global south. 
+
+The raw Google pixel data were aggregated to 100m pixels for this analysis, which the smoothed 100m grid estimates made publicly available. I took this data (for counts, area and volume), aggregated that data to Malawi EAs for 2018 and 2023, and passed this data through the ratio change pipeline.
+
+Below I present the same metrics from before (absolute error, and summary of estimated number of households within EAs, separately for urban and rural EAs).
+
+
+## Summary of absolute error - urban
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+<span data-teams=true>
+
+
+Method | max_abs_error | sd_abs_error | mean_abs_error
+-- | -- | -- | --
+WorldPop | 4151 | 265.7733351 | 215.039267
+Ratio Change - original - count | 540.7403809 | 65.69975957 | 66.62777277
+Ratio Change - temporal - count | 588.3169847 | 64.84683133 | 71.81328449
+Ratio Change - temporal - area | 642.2435746 | 75.57039655 | 72.24901358
+Ratio Change - smoothed - count | 466.5951258 | 67.16950375 | 71.80745337
+Ratio Change - smoothed - area | 743.4253243 | 78.09700279 | 76.15261418
+Ratio Change - smoothed - volume | 928.4899419 | 86.16713446 | 73.99321049
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+## Summary of absolute error - rural
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+<span data-teams=true>
+
+
+Method | max_abs_error | sd_abs_error | mean_abs_error
+-- | -- | -- | --
+WorldPop | 1705 | 102.6641497 | 77.43739635
+Ratio Change - original - count | 776.6196441 | 64.94645663 | 65.45033271
+Ratio Change - temporal - count | 800.3693031 | 60.8649133 | 60.67796163
+Ratio Change - temporal - area | 952.0508114 | 69.94239442 | 64.87916437
+Ratio Change - smoothed - count | 736.5958989 | 65.74520155 | 63.77889113
+Ratio Change - smoothed - area | 1139.847608 | 73.31376983 | 64.63212926
+Ratio Change - smoothed - volume | 1310.543831 | 78.46916417 | 66.58149336
+
+
+
+</body>
+
+</html>
+
+
+
+## Summary of estimated household size - urban
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{text-align:center;
+	vertical-align:middle;}
+.xl66
+	{mso-number-format:Fixed;
+	text-align:center;
+	vertical-align:middle;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+  | Min HH count | Median HH count | Max HH count | % EAs over threshold | % EAs under 100 | Total EAs
+-- | -- | -- | -- | -- | -- | --
+WorldPop | 34 | 402 | 4763 | 78.95 | 0.25 | 2770
+Ratio Change - original - count | 0.9875183 | 241.7554 | 1592.9639 | 24.72 | 2.67 | 2767
+Ratio Change - temporal - count | 0.9699394 | 247.4297 | 1393.8428 | 26.60 | 2.53 | 2767
+Ratio Change - temporal - area | 0.9956518 | 255.953 | 913.6911 | 30.54 | 2.42 | 2767
+Ratio Change - smoothed - count | 1.0146817 | 256.1538 | 1577.1393 | 30.32 | 2.31 | 2767
+Ratio Change - smoothed - area | 0.9924106 | 257.9221 | 1556.3914 | 31.77 | 2.28 | 2767
+Ratio Change - smoothed - volume | 0.9700229 | 236.791 | 2872.534 | 24.50 | 2.57 | 2767
+
+
+
+</body>
+
+</html>
+
+
+## Summary of estimated household size - rural
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/plummm/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{text-align:center;
+	vertical-align:middle;}
+.xl66
+	{mso-number-format:Fixed;
+	text-align:center;
+	vertical-align:middle;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+  | Min HH count | Median HH count | Max HH count | % EAs over threshold | % EAs under 100 | Total EAs
+-- | -- | -- | -- | -- | -- | --
+WorldPop | 0 | 207 | 4114 | 52.43 | 10.96 | 15961
+Ratio Change - original - count | 0 | 197.3256 | 1552.816 | 48.87 | 10.62 | 15944
+Ratio Change - temporal - count | 0 | 195.2137 | 1807.811 | 48.02 | 10.63 | 15960
+Ratio Change - temporal - area | 0.01211886 | 194.0269 | 1467.77 | 47.52 | 10.81 | 15969
+Ratio Change - smoothed - count | 0 | 211.2961 | 1658.41 | 54.52 | 8.05 | 15956
+Ratio Change - smoothed - area | 0 | 210.6304 | 1896.408 | 54.09 | 7.60 | 15967
+Ratio Change - smoothed - volume | 0 | 200.7425 | 2294.24 | 50.36 | 8.42 | 15967
+
+
+
+</body>
+
+</html>
+
 
 
 # Next steps
