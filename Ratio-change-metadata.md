@@ -1,3 +1,12 @@
+# Location of code and data
+
+### Code
+* malawi_ratio_change.R on ons-compatibility-ratiochange branch
+
+### Data
+* https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2Fdata%2Fratio%5Fchange%5Fdata&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
+
+
 # Summary of ratio change method
 
 The ratio change method is a simple method to update census population estimates for Enumeration Areas (EA) in Malawi (persons, households, etc) by using the ratio change of a separate data source as a proxy for change in the population
@@ -521,13 +530,33 @@ Consequently, we can say that using either of the Google satellite data for buil
 
 * Validate outputs - I need to check that the estimates roughly correspond to the number of buildings visible on satellite images. Though we can gain confidence from the fact that the different Google satellite sources are similar (though would we expect the temporal data to differ, given our concerns about the original Google data?). Validation will be tricky though, because Earth Engine only provides one detailed satellite image, so I can't access detailed images from 2018 and 2023 for example to verify both years.
 
-# Location of code and data
 
-### Code
-* malawi_ratio_change.R on ons-compatibility-ratiochange branch
+# Further comparisons using alternate satellite data sources
 
-### Data
-* https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2Fdata%2Fratio%5Fchange%5Fdata&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
+To start with, some datasets have been mentioned but brief reasons outlined here as to why these haven't been considered:
+
+* Global Human Settlement Layer (GHSL) data is a composition of worldwide estimates from the EU Copernicus satellite data. Various datasets are provided including population estimates, urban/rural classifications, building heights, surface area and volume, built-up surface area, further split down to identify non-residential surface area (so theoretically you could derive a residential surface area, though I assume there are limitations to this, otherwise GHSL would provide this?). The main challenge with using GHSL data is the temporal inconsistency. Data is available from 1975 to 2030 (projections), every 5 years, at 100m grid cell resolution. However, there are three years provided in addition, including 2018, provided at 10m resolution. Consequently, the relevance to this work is that we have no data available for 2023, and the data available for 2018 compared to other years is at a different spatial scale (which may also raise differences in quality of estimates at different scales for different time points).
+
+* OpenStreetMap (OSM) is a volunteered geographic information (VGI) product where a community of users and volunteers provide information about buildings, using uploaded satellite imagery and their local knowledge of the area. As this is dependent on volunteers, the coverage of information is very patchy, with some academic work suggesting that buildings counts using only OSM are substantially lower than other products. There may also be concerns when using as a measure of change, what is the coverage like from 2018 compared to 2023/2026? I would hazard a guess that coverage would be better in later years for several reasons - better access to technology, greater demand/need for geospatial information.
+
+
+
+Next I present comparisons of outputs from the ratio change method, with several options considered in using measure of change of buildings. These include the options already presented:
+
+* Google Open Buildings - count
+* Google Open Temporal Buildings - count
+* Google Open Temporal Buildings - total area
+
+Plus the following latest additions:
+
+* Google Temporal Buildings smoothed - count
+
+
+# Next steps
+
+* Census data - treating unoccupied households, households of multiple occupation (both of which we can work out from the structures/all regions datasets)
+* Measuring uncertainty - adopt WP growth model? Adapt ratio change to incorporate some kind of simulation to produce confidence intervals?
+* Further exploration of satellite imagery - including conversations with WP/Soton experts
 
 
 
