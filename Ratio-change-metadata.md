@@ -929,6 +929,10 @@ The main challenge with using GHSL data is the temporal inconsistency. Data is a
 
 # Summary of confidence intervals for ratio change
 
+Code - in malawi_ratio_change.R
+
+Sharepoint link to data - https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2FOld%5FData%5Ffolder%2Fratio%5Fchange%5Fdata%2FConf%5FIntervals&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
+
 Confidence intervals derived from estimating uncertainty in the ratio change predictions
 Several sources of uncertainty:
 * Error in the census 2018 estimates
