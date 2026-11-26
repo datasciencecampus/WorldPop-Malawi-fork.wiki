@@ -924,3 +924,48 @@ So confidence threshold of 0.5 is arguably too stringent? Perhaps next step to c
 Global Human Settlement Layer (GHSL) data is a composition of worldwide estimates from the EU Copernicus satellite data. Various datasets are provided including population estimates, urban/rural classifications, building heights, surface area and volume, built-up surface area, further split down to identify non-residential surface area (so theoretically you could derive a residential surface area, though I assume there are limitations to this, otherwise GHSL would provide this?).
 
 The main challenge with using GHSL data is the temporal inconsistency. Data is available from 1975 to 2030 (projections), every 5 years, at 100m grid cell resolution. However, there are three years provided in addition, including 2018, provided at 10m resolution. Consequently, the relevance to this work is that we have no data available for 2023, and the data available for 2018 compared to other years is at a different spatial scale (which may also raise differences in quality of estimates at different scales for different time points).
+
+
+
+# Summary of confidence intervals for ratio change
+
+Confidence intervals derived from estimating uncertainty in the ratio change predictions
+Several sources of uncertainty:
+* Error in the census 2018 estimates
+* Error in the Google Satellite building counts, for either 2018 or 2023
+* Change in the ratio of buildings to households over time
+* Error in the survey household listings
+* Random noise
+
+Which of these can we quantify:
+* Error is satellite building estimates - Through ‘confidence scores’ of pixels in Google Earth Engine data, or variability in estimates produced from different sources? Measurement error for EAs if we had a ‘truth’ measure of the actual number of buildings
+* Error in census estimates?
+* Error in survey listings - Could we get access to variance of survey estimates?? Variability in the survey listing being from three different surveys for different years?
+* Change in ratio of buildings to households?
+
+All of the uncertainty above can be captured as a whole by measuring error between the survey listings and ratio change estimates
+* Not as precise as quantifying the individual components of uncertainty, so confidence intervals won’t be as accurate (either too wide or too narrow to ‘truth’)
+
+
+## Method for deriving confidence intervals
+
+-	Method calculates an error variance for EAs with a survey listing (~2,500), with EAs stratified according to urban/rural, region (North, Central, South), and growth (stable, moderate, ‘explosive’). So we have 18 strata overall
+-	Growth categorised according to whether the ratio change of buildings from 2018 to 2023 was <1.15 (stable), 1.15-1.5 (moderate) or >1.5 (explosive)
+-	A relative error measure is calculated by deriving a coefficient of variation (CV), which is:
+-	Residual variance of strata / mean household survey count of strata (squared)
+-	Residual variance is the variance of the absolute error between the ratio change and household listing, for EAs within a corresponding strata
+-	This approach assumes that the variance of observed EAs applies to EAs according to the same strata classification
+-	The strata level CVs are then linked to all EAs, and a variance estimate for all EAs is calculated:
+-	Ratio change estimate (squared) x CV
+-	Square root of this is the standard error, which we can then use to derive confidence intervals for each ratio change estimate
+
+
+## Assumptions and limitations
+-	Assumes that error within strata is stable, and that error for EAs without a survey listing is the same/similar to those with a survey listing
+-	There will likely be some more variability for EAs within strata
+-	Various assumptions (normally distributed errors, no bias in estimates) are made but not tested (though some can be tested)
+-	Other ways to stratify EAs but only can do so much before categories get too small
+-	Some of the categories, particularly urban EAs, are already quite small (which means variance will be larger)
+-	May be an idea not to break urban down by growth rate
+-	As mentioned above, there are many aspects of uncertainty that are not directly quantified
+
