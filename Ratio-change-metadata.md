@@ -973,3 +973,6 @@ All of the uncertainty above can be captured as a whole by measuring error betwe
 -	May be an idea not to break urban down by growth rate
 -	As mentioned above, there are many aspects of uncertainty that are not directly quantified
 
+
+# Antigravity solution for prediction intervals
+Code, data and summary notes located here - https://officenationalstatistics.sharepoint.com/sites/dscdsc/Pro/Forms/AllItems.aspx?id=%2Fsites%2Fdscdsc%2FPro%2F2%2E%20Squads%2FSIADS%2FInternational%20Projects%2FWorldPop%20Malawi%202025%2D26%2FData%20Limited%20Access%2FMatt%5Funcertainty%5Fintervals&viewid=0d0e2855%2Dec81%2D4dab%2D8eb3%2D8a0d07ae59fe
